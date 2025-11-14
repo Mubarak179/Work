@@ -9,7 +9,7 @@ from datetime import datetime
 
 app = FastAPI(title="TechStore API", version="1.0.0")
 
-# CORS middleware для GitHub Codespaces
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -18,7 +18,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Модели Pydantic
+
 class ProductBase(BaseModel):
     name: str
     price: float
@@ -35,10 +35,10 @@ class Product(ProductBase):
     class Config:
         from_attributes = True
 
-# Зависимость для получения соединения с БД (адаптировано для Codespaces)
+
 def get_db_connection():
     conn = psycopg2.connect(
-        host="localhost",  # В Codespaces используем localhost
+        host="localhost",  
         database="techstore", 
         user="postgres",
         password="postgres",
@@ -46,7 +46,7 @@ def get_db_connection():
     )
     return conn
 
-# Безопасная сортировка
+
 def get_safe_sort_expression(sort_by: str) -> str:
     allowed_columns = {'id', 'name', 'price', 'category', 'created_at'}
     
@@ -60,7 +60,7 @@ def get_safe_sort_expression(sort_by: str) -> str:
     
     return f"{field} {direction}"
 
-# Ручки CRUD операций
+
 @app.get("/")
 async def root():
     return {"message": "TechStore API", "version": "1.0.0"}

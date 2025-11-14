@@ -1,6 +1,6 @@
 CREATE DATABASE techstore;
 
-\c techstore  -- подключиться к базе
+\c techstore  
 
 CREATE TABLE products ( 
     id SERIAL PRIMARY KEY, 
@@ -19,4 +19,4 @@ INSERT INTO products (name, price, category, description) VALUES
 ('AirPods Pro', 24999.99, 'Аксессуары', 'Наушники с шумоподавлением'), 
 ('Gaming PC', 189999.99, 'Компьютеры', 'Игровой компьютер с RTX 4080');
 
-\q  -- выйти
+\q  

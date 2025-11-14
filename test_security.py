@@ -10,11 +10,11 @@ def test_sql_injection():
         cursor_factory=RealDictCursor
     )
     
-    # Попытка SQL-инъекции
+    
     malicious_input = "1; DROP TABLE products; --"
     
     with conn.cursor() as cur:
-        # Безопасный параметризованный запрос
+        
         cur.execute("SELECT * FROM products WHERE id = %s", (malicious_input,))
         result = cur.fetchall()
         print("Запрос выполнен безопасно! Таблица не удалена.")
